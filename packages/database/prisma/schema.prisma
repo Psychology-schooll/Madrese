@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PLATFORM_ADMIN
+  THERAPIST
+  CLIENT
+  EDUCATOR
+  SUPPORT
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+model User {
+  id              String        @id @default(cuid())
+  email           String?       @unique
+  phone           String?       @unique
+  passwordHash    String?
+  displayName     String
+  role            UserRole      @default(CLIENT)
+  status          AccountStatus @default(PENDING)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  consents        ConsentRecord[]
+  auditEvents     AuditEvent[]  @relation("AuditActor")
+
+  @@index([role, status])
+}
+
+model ConsentRecord {
+  id             String   @id @default(cuid())
+  userId         String
+  purpose        String
+  policyVersion  String
+  granted        Boolean
+  recordedAt     DateTime @default(now())
+  withdrawnAt    DateTime?
+  user           User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, purpose, recordedAt])
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  actorId     String?
+  action      String
+  resource    String
+  resourceId  String?
+  occurredAt  DateTime @default(now())
+  metadata    Json?
+  actor       User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, occurredAt])
+  @@index([resource, resourceId, occurredAt])
+}
