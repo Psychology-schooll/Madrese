@@ -1,0 +1,15 @@
+{
+  "name": "ravanlain",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @ravanlain/api --filter @ravanlain/web dev",
+    "dev:api": "pnpm --filter @ravanlain/api dev",
+    "dev:web": "pnpm --filter @ravanlain/web dev",
+    "dev:mobile": "pnpm --filter @ravanlain/mobile start",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": { "node": ">=20.11" }
+}
