@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "روانلاین",
+    "slug": "ravanlain",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "ir.ravanlain.app" },
+    "android": { "package": "ir.ravanlain.app" }
+  }
+}
